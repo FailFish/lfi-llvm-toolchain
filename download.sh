@@ -1,7 +1,7 @@
 #!/bin/sh
 
 if [ ! -d llvm-project ]; then
-    git clone https://github.com/zyedidia/llvm-project --depth 1 -b lfi-mcinst
+    git clone https://github.com/FailFish/llvm-project --depth 1 -b lfi-mir-basic
 fi
 
 if [ ! -d musl ]; then

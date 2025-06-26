@@ -11,7 +11,7 @@ set -ex
 LFIFLAGS="--sandbox=stores" ./build-lfi.sh $PWD/$1-lfi-stores-clang $1
 ./build-native.sh $PWD/$1-native-clang $1
 
-mkdir dist
+mkdir -p dist
 
 tar czf dist/$1-lfi-clang.tar.gz $1-lfi-clang
 tar czf dist/$1-lfi-stores-clang.tar.gz $1-lfi-stores-clang

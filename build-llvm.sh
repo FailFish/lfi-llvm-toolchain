@@ -14,10 +14,14 @@ mkdir -p $PREFIX/sysroot/usr/include
 # Include this if you want LLVMgold.so
 # -DLLVM_BINUTILS_INCDIR=/usr/include \
 
-mkdir -p build-llvm
-cd build-llvm
-cmake -G Ninja ../llvm-project/llvm \
-    -DCMAKE_BUILD_TYPE=Release \
+rm -rf build-llvm-$ARCH
+mkdir -p build-llvm-$ARCH
+cmake -G Ninja \
+    -S /home/noah/code/llvm-project/llvm \
+    -B build-llvm-$ARCH \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -DLLVM_USE_LINKER=lld \
+    -DLLVM_ENABLE_ASSERTIONS=ON \
     -DCMAKE_C_COMPILER=clang \
     -DCMAKE_CXX_COMPILER=clang++ \
     -DLLVM_ENABLE_PROJECTS="lld;clang" \
@@ -34,12 +38,11 @@ cmake -G Ninja ../llvm-project/llvm \
     -DCLANG_DEFAULT_LINKER="lld" \
     -DCLANG_DEFAULT_OBJCOPY="llvm-objcopy" \
     -DDEFAULT_SYSROOT=../sysroot
-ninja
-ninja install/strip
-cd ..
 
-rm -rf build-llvm-$ARCH
-mv build-llvm build-llvm-$ARCH
+cd build-llvm-$ARCH
+ninja
+ninja install
+cd ..
 
 mkdir -p $PREFIX/lfi-bin
 mkdir -p $PREFIX/lfi-clang
